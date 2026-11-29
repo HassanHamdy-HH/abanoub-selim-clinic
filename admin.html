@@ -20494,9 +20494,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var vdBtn = document.createElement('button');
       vdBtn.type = 'button';
       vdBtn.className = 'notes-btn vd-cell-btn' + (vdSteps.length ? ' has-notes' : '');
-      vdBtn.textContent = vdSteps.length ? '🦷 عرض / تعديل' : '🦷 إضافة تفاصيل';
+      var vdEd = (currentRole() === 'admin' || (currentRole() === 'doctor' && vdCanEdit(b)));
+      vdBtn.textContent = !vdEd ? '🦷 عرض التفاصيل' : (vdSteps.length ? '🦷 عرض / تعديل' : '🦷 إضافة تفاصيل');
       vdBtn.addEventListener('click', function(){ openVisitDetails({ phone: b.phone, name: b.name }, b.id); });
-      if(currentRole() === 'admin' || (currentRole() === 'doctor' && vdCanEdit(b))) vdCell.appendChild(vdBtn);
+      if(vdEd || currentRole() === 'team' || currentRole() === 'doctor') vdCell.appendChild(vdBtn);
 
       var notesCell = tr.querySelector('.notes-cell');
       var notesBtn = document.createElement('button');
@@ -22059,7 +22060,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 // OPS-BEGIN ===== مركز المساعدة: ابدأ هنا / التدريب / الجديد / البلاغات / الأخطاء / التحديث =====
 (function(){
   'use strict';
-  var APP_VERSION = '2026.11.28.26', APP_BUILD = 26;
+  var APP_VERSION = '2026.11.29.27', APP_BUILD = 27;
   var CHANGELOG = [
     { b: 1, v: '2026.11.25', d: '2026-11-25', t: ['مركز مساعدة جديد (زرار ؟ فوق): «ابدأ هنا» + دروس تدريب + بلاغاتي', 'متابعة الأخطاء تلقائي عشان الدعم يعرف أي مشكلة قبل ما تتصل', 'تنبيه تحديث تلقائي — أي نسخة جديدة بتوصلك بضغطة واحدة'] },
     { b: 2, v: '2026.11.25.2', d: '2026-11-25', t: ["الفواتير الإلكترونية (طباعة + واتساب + ربط ETA)", "الدفع الأونلاين Paymob: QR في الاستقبال ولينك دفع على واتساب", "مركز المساعدة والتدريب"] },
@@ -22080,6 +22081,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     { b: 17, v: '2026.11.26.17', d: '2026-11-26', t: ["🎁 المرضى والولاء (المزيد): رابط خاص للمريض يشوف مواعيده وحسابه، كوبونات خصم، ونقاط ولاء","صفحة حجز أونلاين book.html للمرضى (من غير تسجيل دخول)"] },
     { b: 18, v: '2026.11.26.18', d: '2026-11-26', t: ["إقرارات الموافقة بتتغيّر حسب التخصص (طب بشري / علاج طبيعي)","صفحة privacy.html لسياسة الخصوصية، ومرتبطة بصفحة الحجز ورابط المريض","تسريع شاشة الحسابات مع الحجوزات الكتير (عرض 300 صف ومعاه «عرض المزيد»)"] },
     { b: 19, v: '2026.11.26.19', d: '2026-11-26', t: ["وضع توفير القراءات (المزيد ← 🛡️): الجهاز يسمع آخر 6/12/24 شهر بس عشان يقلل قراءات Firebase في العيادات الكبيرة"] },
+    { b: 27, v: '2026.11.29.27', d: '2026-11-29', t: ["الفريق يقدر يشوف تفاصيل الزيارة (عرض فقط) من الجدول"] },
     { b: 26, v: '2026.11.28.26', d: '2026-11-28', t: ["تغيير «عرض سعر» لـ «فاتورة إجراء طبي» في طباعة خطة العلاج"] },
     { b: 25, v: '2026.11.28.25', d: '2026-11-28', t: ["🖋️ أختام الدكتور والعيادة: ترفعهم مرة واحدة وبيظهروا في كل الأوراق المطبوعة، وفي كل ورقة زرار تشغيل/إيقاف قبل الطباعة"] },
     { b: 24, v: '2026.11.28.24', d: '2026-11-28', t: ["🖨️ طباعة خطة العلاج بدون أسعار من ملف المريض"] },
